@@ -2,215 +2,188 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Professional Portfolio with Video</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rowdy</title>
   <style>
-    body {
+    /* Basic reset */
+    * {
       margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: #0a0a1a;
-      color: #eee;
-      overflow-x: hidden;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    header {
-      background: #1a1a2e;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 5px rgba(255, 255, 255, 0.1);
-    }
-
-    header .logo {
-      font-weight: 600;
-      font-size: 1.5rem;
-      color: #fff;
-    }
-
-    nav a {
-      color: #aaa;
-      margin-left: 1.5rem;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s ease;
-    }
-
-    nav a:hover {
-      color: #fff;
-    }
-
-    main {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-
-    .intro {
-      text-align: center;
-    }
-
-    .intro h1 {
-      font-size: 3rem;
-      margin-bottom: 0.5rem;
-      color: #f39c12;
-    }
-
-    .intro p {
-      font-size: 1.2rem;
-      margin-bottom: 2rem;
-      color: #aaa;
-    }
-
-    .roles {
-      font-family: monospace;
-      font-size: 1.2rem;
-      color: #f39c12;
-      height: 1.4rem;
-      margin-bottom: 2rem;
-      white-space: nowrap;
-      border-right: 0.1em solid #f39c12;
+    /* Fullscreen background video container */
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow: hidden;
-    }
-    
-    video {
-      display: block;
-      max-width: 100%;
-      margin: 0 auto 2rem;
-      border-radius: 10px;
-      box-shadow: 0 0 15px rgba(243,156,18,0.6);
+      background: black;
+      color: white;
     }
 
-    footer {
-      text-align: center;
-      padding: 1rem 0;
-      color: #666;
-      font-size: 0.9rem;
-      border-top: 1px solid #222;
-      margin-top: 3rem;
-    }
-
-    /* Starfield Canvas Background */
-    #starfield-canvas {
+    /* Background video styling */
+    .video-bg {
       position: fixed;
-      top: 0; left: 0;
-      width: 100vw;
-      height: 100vh;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       z-index: -1;
-      background: radial-gradient(ellipse at center, #0a0a1a 0%, #000000 100%);
+      filter: brightness(0.6);
+    }
+
+    /* Audio element - hidden */
+    audio {
+      display: none;
+    }
+
+    /* Main container for content */
+    .main-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+      gap: 50px;
+    }
+
+    /* Profile image container with glowing effect */
+    .profile-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 0 20px 5px #00e3ff;
+      animation: glowing 3s infinite alternate;
+      flex-shrink: 0;
+    }
+
+    /* Glowing animation */
+    @keyframes glowing {
+      0% {
+        box-shadow: 0 0 10px 3px #00e3ff;
+      }
+      100% {
+        box-shadow: 0 0 30px 8px #00ffea;
+      }
+    }
+
+    /* Profile image styling */
+    .profile-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Text content container */
+    .text-content {
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+    }
+
+    /* Glowing professional text */
+    h1.glow-text {
+      font-size: 3.5rem;
+      color: #00e3ff;
+      text-shadow:
+        0 0 5px #00e3ff,
+        0 0 10px #00e3ff,
+        0 0 20px #00f3ff,
+        0 0 40px #00f3ff,
+        0 0 80px #00f3ff;
+    }
+
+    /* Skills list */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .skill {
+      background: rgba(0, 227, 255, 0.2);
+      border: 2px solid #00e3ff;
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-weight: 600;
+      color: #00e3ff;
+      box-shadow: 0 0 8px #00e3ff;
+      transition: background 0.3s ease;
+      font-size: 1.1rem;
+      user-select: none;
+    }
+
+    .skill:hover {
+      background: #00e3ff;
+      color: white;
+      box-shadow: 0 0 15px #00ffea;
+      cursor: default;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .main-content {
+        flex-direction: column;
+        justify-content: center;
+        gap: 30px;
+      }
+      .text-content {
+        max-width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
 
-  <canvas id="starfield-canvas"></canvas>
+  <!-- Background video -->
+  <video autoplay muted loop class="video-bg" id="bgVideo">
+    <source src="bg.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
 
-  <header>
-    <div class="logo">DevPro</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About Me</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <!-- Background audio playing nonstop -->
+  <audio autoplay loop id="bgAudio" src="background-music.mp3"></audio>
 
-  <main>
-    <section class="intro" id="home">
-      <h1>Hi, I'm Rowdy Sky</h1>
-      <p>Creative Developer & Designer</p>
-      <div class="roles" id="roles"></div>
-    </section>
+  <!-- Main content container -->
+  <div class="main-content">
+    <!-- Profile image with glow -->
+    <div class="profile-container">
+      <img src="profile.jpg" alt="Profile Image" />
+    </div>
 
-    <section id="portfolio">
-      <video controls poster="https://via.placeholder.com/800x450.png?text=Video+Thumbnail">
-        <source src="bg.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <p style="text-align:center; color:#aaa;">Featured Project Video Demo</p>
-    </section>
+    <!-- Glowing text and skills -->
+    <div class="text-content">
+      <h1 class="glow-text">John Doe</h1>
+      <p>Passionate Web Developer & Designer creating immersive digital experiences.</p>
 
-  </main>
-
-  <footer>
-    &copy; 2025 Rowdy Sky. All rights reserved.
-  </footer>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill">HTML5</div>
+        <div class="skill">CSS3</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">React</div>
+        <div class="skill">Node.js</div>
+        <div class="skill">UI/UX Design</div>
+        <div class="skill">Git & GitHub</div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    // Typing roles animation
-    const roles = ['Gamer', 'Web Developer', 'Ethical Hacker', 'Reverse Engineer', 'UI/UX Designer'];
-    let roleIndex = 0;
-    let charIndex = 0;
-    const rolesElement = document.getElementById('roles');
-
-    function typeRole() {
-      if (charIndex < roles[roleIndex].length) {
-        rolesElement.textContent += roles[roleIndex].charAt(charIndex);
-        charIndex++;
-        setTimeout(typeRole, 150);
-      } else {
-        setTimeout(eraseRole, 1500);
-      }
+    // If you want sound to override browser's autoplay restrictions,
+    // you may handle user interaction event to play sound:
+    const audio = document.getElementById('bgAudio');
+    if(audio.paused){
+      window.addEventListener('click', () => {
+        audio.play();
+      }, { once: true });
     }
-
-    function eraseRole() {
-      if (charIndex > 0) {
-        rolesElement.textContent = roles[roleIndex].substring(0, charIndex - 1);
-        charIndex--;
-        setTimeout(eraseRole, 100);
-      } else {
-        roleIndex = (roleIndex + 1) % roles.length;
-        setTimeout(typeRole, 500);
-      }
-    }
-
-    typeRole();
-
-    // Starfield animation setup
-    const canvas = document.getElementById('starfield-canvas');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
-    const starCount = 120;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function createStars() {
-      stars = [];
-      for (let i = 0; i < starCount; i++) {
-        stars.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          radius: Math.random() * 1.1,
-          opacity: Math.random()
-        });
-      }
-    }
-    createStars();
-
-    function drawStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      stars.forEach(star => {
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(243,156,18,${star.opacity})`;
-        ctx.shadowColor = 'rgba(243,156,18,1)';
-        ctx.shadowBlur = 5;
-        ctx.fill();
-        // Animate opacity
-        star.opacity += (Math.random() - 0.5) * 0.05;
-        star.opacity = Math.min(Math.max(star.opacity, 0), 1);
-      });
-      requestAnimationFrame(drawStars);
-    }
-    drawStars();
   </script>
-
 </body>
 </html>
